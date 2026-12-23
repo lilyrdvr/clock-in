@@ -9,60 +9,126 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --bg:#f4f4f1; --card:#fff; --ink:#1b1c1a; --soft:#666963; --line:#e2e3de; --go:#1c7c45; --go-ink:#fff; --on:#23a55a; --off:#b9bcb5; --bad:#b3372b; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#111210; --card:#1c1d1b; --ink:#f1f2ee; --soft:#a0a39b; --line:#30322e; --go:#37c871; --go-ink:#08200f; --on:#37c871; --off:#5a5d56; --bad:#ff8f82; } }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:20px; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, "Segoe UI", sans-serif; }
-  main { width:100%; max-width:400px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
-  h1 { font-size:22px; margin:0 0 16px; }
-  label { display:block; font-size:14px; color:var(--soft); margin-bottom:12px; }
-  input { display:block; width:100%; margin-top:4px; padding:11px 12px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
-  button { font:inherit; cursor:pointer; }
-  button:disabled { opacity:.55; cursor:default; }
-  :focus-visible { outline:3px solid var(--on); outline-offset:2px; }
-  .main { width:100%; padding:14px; border:0; border-radius:12px; font-weight:600; font-size:17px; background:var(--go); color:var(--go-ink); }
-  .main.stop { background:var(--ink); color:var(--card); }
-  .link { background:none; border:0; padding:8px 0; color:var(--soft); text-decoration:underline; font-size:14px; }
-  .person { display:grid; grid-template-columns:12px 1fr auto; gap:2px 12px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); }
-  .dot { width:12px; height:12px; border-radius:50%; background:var(--off); }
-  .on .dot { background:var(--on); }
-  .name { font-weight:600; overflow-wrap:anywhere; }
-  .time { font-variant-numeric:tabular-nums; font-weight:600; }
-  .status, .hours { font-size:14px; color:var(--soft); }
-  .status { grid-column:2; } .hours { text-align:right; font-variant-numeric:tabular-nums; }
-  #people { margin-bottom:20px; }
-  #late { margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
-  #late button { padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:none; color:inherit; }
-  .msg { color:var(--bad); font-size:14px; min-height:20px; margin:10px 0 0; }
-  footer { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
-  #live { font-size:14px; color:var(--soft); }
+  :root { color-scheme:light dark; --bg:#fff; --ink:#37352f; --soft:#73726e; --line:rgba(55,53,47,.13); --field:rgba(55,53,47,.2); --hover:rgba(55,53,47,.06); --blue:#2077cf; --green:#1c6b45; --greenbg:#dbeddb; --graybg:#efeeec; --a:#2383e2; --b:#d9730d; --abg:#d3e5ef; --aink:#1f4e79; --bbg:#fadec9; --bink:#7a3e0a; --dot:#4a9d6f; --red:#c4403b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#191919; --ink:#e3e3e1; --soft:#9b9b98; --line:rgba(255,255,255,.1); --field:rgba(255,255,255,.18); --hover:rgba(255,255,255,.06); --green:#8fd3ae; --greenbg:#24402f; --graybg:#2f2f2f; --abg:#28456c; --aink:#c5dcf5; --bbg:#5c3b23; --bink:#f3d3b8; --dot:#5fb486; --red:#ee7a74; } }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; min-height:100dvh; padding:min(12vh,96px) 24px 40px; background:var(--bg); color:var(--ink); font:15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { width:100%; max-width:400px; margin:0 auto; }
+  .round { font-variant-numeric:tabular-nums; }
+  .top { margin-bottom:20px; }
+  .top img { width:44px; height:44px; display:block; margin-bottom:14px; }
+  h1 { font-size:26px; line-height:1.25; font-weight:700; letter-spacing:-.01em; margin:0 0 2px; }
+  .top p { margin:0; color:var(--soft); }
+  #state { display:inline-block; padding:1px 7px; border-radius:4px; font-size:13px; color:var(--soft); background:var(--graybg); }
+  #state.on { color:var(--green); background:var(--greenbg); }
+  #big { margin-top:8px; font-size:40px; line-height:1.2; font-weight:700; letter-spacing:-.02em; }
+  #auth .group label { display:block; font-size:13px; color:var(--soft); margin-bottom:12px; }
+  #auth .group span { display:block; margin-bottom:4px; }
+  input { width:100%; height:36px; padding:0 10px; border:1px solid var(--field); border-radius:6px; background:none; color:var(--ink); font:inherit; font-size:16px; }
+  input:focus { outline:2px solid var(--a); outline-offset:-1px; border-color:transparent; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  .main { width:100%; height:36px; border:1px solid transparent; border-radius:6px; font-weight:500; color:#fff; background:var(--blue); }
+  .main:hover:not(:disabled) { filter:brightness(.94); }
+  .main.stop { color:var(--ink); background:none; border-color:var(--field); }
+  .main.stop:hover:not(:disabled) { background:var(--hover); filter:none; }
+  .main svg { display:none; }
+  .heads, .person { display:grid; grid-template-columns:28px minmax(0,1fr) 68px 68px; column-gap:10px; align-items:center; }
+  .heads { padding-bottom:6px; font-size:13px; color:var(--soft); text-align:right; }
+  .heads :first-child { grid-column:3; }
+  .person { padding:10px 0; border-top:1px solid var(--line); }
+  .avatar { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:500; color:var(--aink); background:var(--abg); }
+  .avatar.b { color:var(--bink); background:var(--bbg); }
+  .name { font-weight:500; line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .status { font-size:13px; line-height:1.35; color:var(--soft); }
+  .on .status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:var(--dot); vertical-align:1px; }
+  .num { text-align:right; font-size:14px; white-space:nowrap; }
+  .num.week { color:var(--soft); }
+  #team { margin-top:28px; border-bottom:1px solid var(--line); }
+  #late { margin-top:16px; }
+  #late b { display:block; margin-bottom:6px; font-size:14px; font-weight:500; }
+  #late div { display:flex; gap:8px; }
+  #late button { height:36px; padding:0 12px; border:1px solid var(--field); border-radius:6px; background:none; white-space:nowrap; }
+  #late button:hover { background:var(--hover); }
+  .msg { color:var(--red); font-size:14px; margin:10px 0 0; }
+  .msg:empty { display:none; }
+  .link { margin:10px 0 0 -6px; padding:4px 6px; background:none; border:0; border-radius:4px; color:var(--soft); font-size:14px; }
+  .link:hover { background:var(--hover); }
+  footer { display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--soft); }
+  footer .link { margin:0 -6px 0 0; font-size:13px; }
+  .seg { display:flex; gap:4px; margin-bottom:22px; border-bottom:1px solid var(--line); }
+  .seg button { position:relative; margin-bottom:5px; padding:3px 8px; border:0; border-radius:4px; background:none; font-size:14px; color:var(--soft); }
+  .seg button:first-child { margin-left:-8px; }
+  .seg button:hover { background:var(--hover); }
+  .seg button[aria-pressed=true] { color:var(--ink); font-weight:500; }
+  .seg button[aria-pressed=true]::after { content:""; position:absolute; left:8px; right:8px; bottom:-6px; height:2px; background:var(--ink); }
+  .nav { display:flex; align-items:center; margin-bottom:14px; }
+  .nav b { order:-1; flex:1; font-size:20px; font-weight:700; }
+  .nav button { width:28px; height:28px; border:0; border-radius:4px; background:none; color:var(--soft); font-size:20px; line-height:1; }
+  .nav button:hover:not(:disabled) { background:var(--hover); }
+  .totals { display:flex; gap:32px; margin-bottom:18px; }
+  .total { font-size:13px; color:var(--soft); }
+  .total strong { display:block; font-size:18px; font-weight:600; color:var(--ink); }
+  .key { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; background:var(--a); } .key.b, .bar.b { background:var(--b); }
+  .chart { position:relative; display:grid; grid-template-columns:repeat(7,1fr); padding-right:26px; margin-bottom:12px; }
+  .chart::before { content:""; position:absolute; left:0; right:26px; top:8px; border-top:1px solid var(--line); }
+  .chart .max { position:absolute; right:0; top:0; font-size:11px; line-height:17px; color:var(--soft); }
+  .day { padding:8px 0 4px; border:0; border-radius:4px; background:none; font-size:12px; color:var(--soft); }
+  .day:hover, .day[aria-pressed=true] { background:var(--hover); } .day.today, .day[aria-pressed=true] { color:var(--ink); font-weight:600; }
+  .bars { display:flex; justify-content:center; align-items:flex-end; gap:2px; height:96px; border-bottom:1px solid var(--line); margin-bottom:5px; }
+  .bar { width:10px; border-radius:2px 2px 0 0; background:var(--a); }
+  .nav small { margin-left:6px; font-size:13px; font-weight:400; color:var(--soft); }
+  .n { display:block; width:24px; height:20px; margin:1px auto 0; line-height:20px; border-radius:10px; font-size:12px; font-weight:400; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .today .n { background:#d6453d; color:#fff; font-weight:600; }
+  .month { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:12px; border-bottom:1px solid var(--line); }
+  .month .wd { padding-bottom:5px; text-align:center; font-size:12px; color:var(--soft); }
+  .cell { min-height:62px; padding:3px 0; border:0; border-top:1px solid var(--line); background:none; font-size:11.5px; line-height:1.45; display:flex; flex-direction:column; align-items:center; }
+  button.cell:hover, .cell[aria-pressed=true] { background:var(--hover); }
+  .cell .n { margin-bottom:1px; } .cell .key { width:6px; height:6px; margin-right:4px; vertical-align:1px; }
+  .date { padding:14px 0 5px; font-size:13px; color:var(--soft); }
+  .entry { display:grid; grid-template-columns:76px 1fr auto; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .entry div { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .entry .who { font-weight:500; }
+  .empty { padding:18px 0; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
 </style>
 </head>
 <body>
 <main>
   <form id="auth" hidden>
-    <h1 id="authTitle">Log in</h1>
-    <div id="signupFields" hidden>
-      <label>Invite code <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-      <label>Your name <input id="name" autocomplete="given-name" maxlength="40"></label>
+    <div class="top"><img src="icon.svg" alt=""><h1 id="authTitle">Log in</h1><p id="authSub">See who’s working and clock in.</p></div>
+    <div class="group" id="signupFields" hidden>
+      <label><span>Invite code</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <label><span>Name</span><input id="name" autocomplete="given-name" maxlength="40"></label>
     </div>
-    <label>Email <input id="email" type="email" autocomplete="username" required></label>
-    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <div class="group">
+      <label><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
+      <label><span>Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+    </div>
     <button class="main" id="authGo">Log in</button>
     <p class="msg" id="authMsg" role="alert"></p>
     <button type="button" class="link" id="swap">I have an invite code</button>
   </form>
 
   <section id="app" hidden>
-    <h1>Who's working</h1>
-    <div id="people"></div>
-    <button class="main" id="toggle">Clock in</button>
-    <form id="late" hidden>
-      <label>Forgot to clock out? Set when you stopped <input id="lateAt" type="datetime-local" required></label>
-      <button>Clock out at that time</button>
+    <div class="seg"><button id="tabNow" aria-pressed="true">Now</button><button id="tabWeek" aria-pressed="false">Week</button><button id="tabMonth" aria-pressed="false">Month</button></div>
+    <div id="week" hidden>
+      <div class="nav"><button id="prev" aria-label="Previous">‹</button><b><span id="range"></span> <small id="nick"></small></b><button id="next" aria-label="Next">›</button></div>
+      <div class="totals" id="totals"></div>
+      <div class="chart" id="chart"></div>
+      <div class="month" id="month" hidden></div>
+      <div class="group" id="log"></div>
+    </div>
+    <div id="now">
+    <div class="top"><div id="state"></div><div id="big" class="round"></div><p id="sub"></p></div>
+    <button class="main" id="toggle"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="glyph"></path></svg><span id="toggleText">Clock in</span></button>
+    <form id="late" class="group" hidden>
+      <b>Forgot to clock out?</b>
+      <div><input id="lateAt" type="datetime-local" aria-label="When you stopped" required><button>Set end</button></div>
     </form>
     <p class="msg" id="appMsg" role="alert"></p>
+    <div class="group" id="team"><div class="heads"><span>Today</span><span>Week</span></div><div id="people"></div></div>
+    </div>
     <footer><span id="live"></span><button class="link" id="logout">Log out</button></footer>
   </section>
 </main>
@@ -122,6 +188,7 @@ async function refresh() {
       get(`/rest/v1/shifts?select=id,user_id,started_at,ended_at&or=(ended_at.is.null,ended_at.gte.${since})&order=started_at`),
     ]);
     loaded = true; online = true;
+    if (tab === "month" && !offset) loadPeriod(); // Keep the current month live too.
   } catch (e) {
     if (e.status === 401) return signOut("Please log in again.");
     online = false;
@@ -183,24 +250,116 @@ function draw() {
   $("auth").hidden = !!session; $("app").hidden = !session;
   if (!session) return;
   const mine = openShift(session.user);
+  $("state").textContent = mine ? "Working" : "Today";
+  $("state").className = mine ? "on" : "";
+  $("big").textContent = mine ? clock(Date.now() - new Date(mine.started_at)) : hours(worked(session.user, dayStart()));
+  $("sub").textContent = mine ? "Since " + since(mine.started_at) : "Not clocked in";
   const sorted = [...people].sort((a, b) => (b.id === session.user) - (a.id === session.user));
   $("people").replaceChildren(...sorted.map(p => {
-    const s = openShift(p.id), row = el("person" + (s ? " on" : ""), "");
-    row.append(el("dot", ""), el("name", p.id === session.user ? p.name + " (you)" : p.name),
-      el("time", s ? clock(Date.now() - new Date(s.started_at)) : ""),
-      el("status", s ? "Working since " + since(s.started_at) : "Not working"),
-      el("hours full", ""));
-    const h = row.lastChild; h.style.gridColumn = "2 / -1"; h.style.textAlign = "left";
-    h.textContent = `Today ${hours(worked(p.id, dayStart()))} · This week ${hours(worked(p.id, weekStart()))}`;
+    const s = openShift(p.id), row = el("person" + (s ? " on" : ""), ""), who = el("", "");
+    who.append(el("name", p.id === session.user ? "You" : p.name), el("status", s ? "Since " + since(s.started_at) : "Off"));
+    const face = el("avatar round" + (people.indexOf(p) % 2 ? " b" : ""), p.name.slice(0, 1).toUpperCase());
+    face.setAttribute("aria-hidden", "true");
+    row.append(face, who, el("num round", hours(worked(p.id, dayStart()))), el("num week round", hours(worked(p.id, weekStart()))));
     return row;
   }));
-  $("toggle").textContent = mine ? "Clock out" : "Clock in";
+  $("toggleText").textContent = mine ? "Clock out" : "Clock in";
+  $("glyph").setAttribute("d", mine ? "M3 1h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" : "M2 1.8v10.4c0 .9 1 1.5 1.8 1l8.4-5.2c.8-.5.8-1.5 0-2L3.800 .8C3 .3 2 .9 2 1.800z");
   $("toggle").classList.toggle("stop", !!mine);
+  $("now").hidden = tab !== "now"; $("week").hidden = tab === "now";
+  $("tabNow").setAttribute("aria-pressed", tab === "now"); $("tabWeek").setAttribute("aria-pressed", tab === "week"); $("tabMonth").setAttribute("aria-pressed", tab === "month");
+  if (tab !== "now") drawPeriod(sorted);
   $("toggle").disabled = !loaded || busy;
   $("late").hidden = !(mine && Date.now() - new Date(mine.started_at) > LONG_SHIFT);
   $("live").textContent = !loaded ? "Loading…" : online ? "Up to date" : "Offline. Retrying…";
 }
 setInterval(() => { if (session && loaded) draw(); }, 1000);
+
+// ---------- Week and month views ----------
+let tab = "now", offset = 0, past = null, picked = null, drawn = "";
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmt = (d, o) => new Date(d).toLocaleDateString([], o), time = d => new Date(d).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const live = () => tab === "week" && !offset; // This week is already loaded.
+function period() { // Every day in the week or month on screen.
+  if (tab === "week") return [...Array(7).keys()].map(i => addDays(weekStart(), 7 * offset + i));
+  const t = dayStart(), first = new Date(t.getFullYear(), t.getMonth() + offset, 1), n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return [...Array(n).keys()].map(i => addDays(first, i));
+}
+function go(to, by) { tab = to; offset = by; past = null; picked = null; $("appMsg").textContent = ""; draw(); loadPeriod(); }
+$("tabNow").onclick = () => { tab = "now"; draw(); };
+$("tabWeek").onclick = () => go("week", 0);
+$("tabMonth").onclick = () => go("month", 0);
+$("prev").onclick = () => go(tab, offset - 1);
+$("next").onclick = () => go(tab, Math.min(0, offset + 1));
+async function loadPeriod() {
+  if (tab === "now" || live()) return;
+  const want = tab + offset, days = period();
+  try {
+    const got = await get(`/rest/v1/shifts?select=id,user_id,started_at,ended_at&or=(ended_at.is.null,ended_at.gte.${days[0].toISOString()})&started_at=lt.${addDays(days.at(-1), 1).toISOString()}&order=started_at`);
+    if (tab + offset === want) past = got;
+  } catch { if (tab + offset === want && !past) $("appMsg").textContent = "Couldn't load that. Try again."; }
+  draw();
+}
+function drawPeriod(sorted) {
+  const days = period(), first = days[0], last = days.at(-1), list = live() ? shifts : past;
+  const state = JSON.stringify([tab, offset, picked, list, sorted, Math.floor(Date.now() / 60000)]);
+  if (state === drawn) return; // Redraw only when something changed, so clicks and focus aren't lost.
+  drawn = state;
+  const year = last.getFullYear() === new Date().getFullYear() ? "" : ", " + last.getFullYear();
+  $("range").textContent = tab === "month" ? fmt(first, { month: "long", year: "numeric" })
+    : `${fmt(first, { month: "short", day: "numeric" })} – ${first.getMonth() === last.getMonth() ? last.getDate() : fmt(last, { month: "short", day: "numeric" })}${year}`;
+  $("nick").textContent = offset === 0 ? "This " + tab : offset === -1 ? "Last " + tab : "";
+  $("next").disabled = offset === 0;
+  $("chart").hidden = tab !== "week"; $("month").hidden = tab !== "month";
+  const on = (id, day) => (list || []).filter(s => s.user_id === id).reduce((n, s) =>
+    n + Math.max(0, Math.min(s.ended_at ? +new Date(s.ended_at) : Date.now(), +addDays(day, 1)) - Math.max(+new Date(s.started_at), +day)), 0);
+  const who = p => p.id === session.user ? "You" : p.name, side = p => people.indexOf(p) % 2 ? " b" : "";
+  const brief = ms => ms < 357e4 ? Math.max(1, Math.round(ms / 6e4)) + "m" : Math.round(ms / 36e5) + "h";
+  $("totals").replaceChildren(...sorted.map(p => {
+    const t = el("total", ""), v = document.createElement("strong");
+    v.className = "round"; v.textContent = list ? hours(days.reduce((n, d) => n + on(p.id, d), 0)) : "–";
+    t.append(el("key" + side(p), ""), who(p), v); return t;
+  }));
+  const dayButton = (d, i, cls) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = cls + (+d === +dayStart() ? " today" : ""); b.setAttribute("aria-pressed", picked === i);
+    b.title = fmt(d, { weekday: "long", month: "long", day: "numeric" }) + "\n" + sorted.map(p => `${who(p)}: ${hours(on(p.id, d))}`).join("\n");
+    b.setAttribute("aria-label", b.title.replaceAll("\n", ", "));
+    b.onclick = () => { picked = picked === i ? null : i; draw(); };
+    return b;
+  };
+  if (tab === "week") {
+    const top = Math.max(4, 2 * Math.ceil(Math.max(0, ...days.flatMap(d => sorted.map(p => on(p.id, d)))) / 7200e3));
+    $("chart").replaceChildren(el("max", top + "h"), ...days.map((d, i) => {
+      const b = dayButton(d, i, "day"), bars = el("bars", "");
+      sorted.forEach(p => { const x = el("bar" + side(p), ""), v = on(p.id, d); x.style.height = v ? Math.max(3, v / (top * 3600e3) * 95) + "px" : "0"; bars.append(x); });
+      b.append(bars, fmt(d, { weekday: "short" }), el("n", d.getDate()));
+      return b;
+    }));
+  } else {
+    const blanks = (first.getDay() + 6) % 7, after = (7 - (blanks + days.length) % 7) % 7, blank = () => el("cell", "");
+    $("month").replaceChildren(...[...Array(7).keys()].map(i => el("wd", fmt(addDays(weekStart(), i), { weekday: "short" }))),
+      ...Array.from({ length: blanks }, blank), ...days.map((d, i) => {
+        const b = dayButton(d, i, "cell"); b.append(el("n", d.getDate()));
+        sorted.forEach(p => { const v = on(p.id, d); if (v >= 3e4) { const x = el("round", ""); x.append(el("key" + side(p), ""), brief(v)); b.append(x); } });
+        return b;
+      }), ...Array.from({ length: after }, blank));
+  }
+  const rows = [];
+  days.map((d, i) => [d, i]).reverse().forEach(([d, i]) => {
+    if (picked !== null && picked !== i) return;
+    const mine = (list || []).filter(s => { const t = new Date(s.started_at); return t >= d && t < addDays(d, 1); });
+    if (!mine.length) return;
+    rows.push(el("date", +d === +dayStart() ? "Today" : fmt(d, { weekday: "long", month: "short", day: "numeric" })));
+    mine.forEach(s => {
+      const p = people.find(x => x.id === s.user_id), row = el("entry", ""), name = el("who", ""); if (!p) return;
+      name.append(el("key" + side(p), ""), who(p));
+      row.append(name, el("round", `${time(s.started_at)} – ${s.ended_at ? time(s.ended_at) : "now"}`), el("len round", hours((s.ended_at ? new Date(s.ended_at) : Date.now()) - new Date(s.started_at))));
+      rows.push(row);
+    });
+  });
+  $("log").replaceChildren(...(rows.length ? rows : [el("empty", !list ? "Loading…" : picked !== null ? "No hours logged that day" : "No hours logged this " + tab)]));
+}
 
 let busy = false;
 async function act(name, body) {
@@ -225,7 +384,9 @@ $("swap").onclick = () => {
   $("code").required = $("name").required = joining;
   $("password").minLength = joining ? 8 : 0;
   $("password").autocomplete = joining ? "new-password" : "current-password";
-  $("authTitle").textContent = $("authGo").textContent = joining ? "Create account" : "Log in";
+  $("authTitle").textContent = joining ? "Create your account" : "Log in";
+  $("authSub").textContent = joining ? "Use the invite code you were sent." : "See who’s working and clock in.";
+  $("authGo").textContent = joining ? "Create account" : "Log in";
   $("swap").textContent = joining ? "I already have an account" : "I have an invite code";
   $("authMsg").textContent = "";
 };
@@ -242,7 +403,7 @@ $("auth").onsubmit = async e => {
   $("authGo").disabled = false;
 };
 function signOut(message) {
-  save(null); people = []; shifts = []; loaded = false; connect(); draw();
+  save(null); people = []; shifts = []; loaded = false; tab = "now"; offset = 0; past = picked = null; drawn = ""; connect(); draw();
   $("authMsg").textContent = message || "";
 }
 $("logout").onclick = () => {
