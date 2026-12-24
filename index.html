@@ -9,9 +9,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme:light dark; --bg:#f4f3fa; --card:#fff; --ink:#1f1b33; --soft:#6e6985; --line:#e6e3f1; --track:#e6e3f1; --red:#c2334d; --dot:#27b36a; --a1:#ff7a5c; --a2:#e8387f; --ai:#c02868; --b1:#2fbfa5; --b2:#2f7fe0; --bi:#1f66bd; --me1:var(--a1); --me2:var(--a2); --mei:var(--ai); }
-  :root.second { --me1:var(--b1); --me2:var(--b2); --mei:var(--bi); }
-  @media (prefers-color-scheme: dark) { :root { --bg:#14131b; --card:#201e2a; --ink:#f2f0fa; --soft:#a29db8; --line:#2e2b3b; --track:#2e2b3b; --red:#ff8597; --dot:#3dd483; --a1:#ff8a6b; --a2:#f2508f; --ai:#ff9dbd; --b1:#3fd0b5; --b2:#4a95f0; --bi:#8fc2ff; } }
+  :root { color-scheme:light dark; --bg:#f4f3fa; --card:#fff; --ink:#1f1b33; --soft:#6e6985; --line:#e6e3f1; --track:#e6e3f1; --red:#c2334d; --dot:#27b36a; --a:#e0476b; --ai:#be2b50; --b:#3c7dd9; --bi:#2462b8; --me:var(--a); --mei:var(--ai); }
+  :root.second { --me:var(--b); --mei:var(--bi); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14131b; --card:#201e2a; --ink:#f2f0fa; --soft:#a29db8; --line:#2e2b3b; --track:#2e2b3b; --red:#ff8597; --dot:#3dd483; --a:#e8587a; --ai:#ff9db3; --b:#4a8be6; --bi:#92c0ff; } }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   body { margin:0; min-height:100dvh; padding:min(12vh,96px) 24px 40px; background:var(--bg); color:var(--ink); font:15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
@@ -105,27 +105,26 @@
   .ring { position:relative; width:212px; height:212px; margin:8px auto 18px; display:grid; place-content:center; }
   .ring svg { position:absolute; inset:0; transform:rotate(-90deg); }
   .ring circle { fill:none; stroke-width:15; stroke:var(--track); }
-  .ring .fill { stroke:url(#ringfill); stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
-  #ringfill stop:first-child { stop-color:var(--me1); } #ringfill stop:last-child { stop-color:var(--me2); }
+  .ring .fill { stroke:var(--me); stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
   .ring p { margin:0; font-size:14px; color:var(--soft); }
   #state, #state.on { background:none; padding:0; font-size:14px; font-weight:600; color:var(--soft); } #state.on { color:var(--mei); }
-  #state.on::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:var(--me2); animation:pulse 1.6s ease-out infinite; }
-  @keyframes pulse { from { box-shadow:0 0 0 0 color-mix(in srgb, var(--me2) 45%, transparent); } to { box-shadow:0 0 0 8px transparent; } }
+  #state.on::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:var(--me); animation:pulse 1.6s ease-out infinite; }
+  @keyframes pulse { from { box-shadow:0 0 0 0 color-mix(in srgb, var(--me) 45%, transparent); } to { box-shadow:0 0 0 8px transparent; } }
   @media (prefers-reduced-motion: reduce) { #state.on::before { animation:none; } .ring .fill { transition:none; } }
   #big { margin:0; font-size:38px; }
-  .main, .main.stop { height:46px; border:0; border-radius:99px; font-weight:600; background:linear-gradient(135deg, var(--me1), var(--me2)); }
+  .main, .main.stop { height:46px; border:0; border-radius:99px; font-weight:600; background:var(--me); }
   .main.stop { background:var(--track); } .main.stop:hover:not(:disabled) { background:var(--track); filter:brightness(.97); }
   .link { margin:8px 0 0; padding:6px 12px; border-radius:99px; font-weight:500; } .link:hover, .nav button:hover:not(:disabled) { background:var(--track); }
   footer .link { margin:0; }
   .person { border:0; padding:7px 0; } .name { font-weight:600; }
-  .avatar, .avatar.b { width:32px; height:32px; color:#fff; font-weight:700; background:linear-gradient(135deg, var(--a1), var(--a2)); } .avatar.b { background:linear-gradient(135deg, var(--b1), var(--b2)); }
+  .avatar, .avatar.b { width:32px; height:32px; color:#fff; font-weight:700; background:var(--a); } .avatar.b { background:var(--b); }
   .heads, .person { grid-template-columns:32px minmax(0,1fr) 68px 68px; }
-  .key, .bar { background:linear-gradient(135deg, var(--a1), var(--a2)); } .key.b, .bar.b { background:linear-gradient(135deg, var(--b1), var(--b2)); }
+  .key, .bar { background:var(--a); } .key.b, .bar.b { background:var(--b); }
   .key { border-radius:50%; } .bar { border-radius:99px; }
   .chart { padding-right:0; margin:0; } .chart::before, .chart .max { display:none; } .bars { border:0; }
   .month { border:0; margin:0; } .cell { border:0; border-radius:10px; min-height:58px; }
   .day { border-radius:10px; } .day:hover, .day[aria-pressed=true], button.cell:hover, .cell[aria-pressed=true] { background:var(--track); }
-  .today .n { background:linear-gradient(135deg, var(--me1), var(--me2)); }
+  .today .n { background:var(--me); }
   .date { padding:12px 8px 2px; }
   .entry { width:100%; border:0; background:none; text-align:left; padding:8px; border-radius:10px; grid-template-columns:70px 1fr auto 16px; align-items:center; min-height:40px; }
   .entry.short { grid-template-columns:8px 1fr auto 16px; } .entry .who { font-weight:600; } .entry .len { color:var(--soft); }
@@ -138,7 +137,7 @@
   dialog { width:min(380px, calc(100vw - 32px)); padding:20px; border:0; border-radius:22px; background:var(--card); color:var(--ink); } dialog::backdrop { background:rgba(15,12,28,.45); }
   dialog .title { display:flex; justify-content:space-between; font-size:20px; font-weight:700; margin-bottom:14px; font-family:ui-rounded, system-ui, sans-serif; } #edLen { color:var(--mei); font-variant-numeric:tabular-nums; }
   dialog label { display:block; margin-bottom:12px; font-size:13px; color:var(--soft); } dialog label span { display:block; margin-bottom:4px; }
-  dialog input[type=checkbox] { width:18px; height:18px; margin:0 8px 0 0; vertical-align:-4px; accent-color:var(--me2); }
+  dialog input[type=checkbox] { width:18px; height:18px; margin:0 8px 0 0; vertical-align:-4px; accent-color:var(--me); }
   dialog .pair { display:flex; gap:8px; margin-top:14px; } #edDelete { display:block; margin:10px auto 0; color:var(--red); }
   input { height:42px; border:1px solid var(--line); border-radius:12px; }
 </style>
@@ -174,7 +173,7 @@
     </div>
     <div id="now">
     <div class="card hero">
-    <div class="ring"><svg viewBox="0 0 212 212" aria-hidden="true"><defs><linearGradient id="ringfill" x1="1" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle cx="106" cy="106" r="97"/><circle class="fill" id="arc" cx="106" cy="106" r="97" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><div id="state"></div><div id="big" class="round"></div><p id="sub"></p></div>
+    <div class="ring"><svg viewBox="0 0 212 212" aria-hidden="true"><circle cx="106" cy="106" r="97"/><circle class="fill" id="arc" cx="106" cy="106" r="97" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><div id="state"></div><div id="big" class="round"></div><p id="sub"></p></div>
     <button class="main" id="toggle"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="glyph"></path></svg><span id="toggleText">Clock in</span></button>
     <div><button class="link" id="earlier">Started earlier?</button><button class="link" id="addNow">Add hours</button></div>
     </div>

@@ -16,12 +16,11 @@ extension Color {
 
 /// Each person has a colour of their own, everywhere.
 struct Tint: Equatable {
-    let from: Color, to: Color, ink: Color
-    var gradient: LinearGradient { LinearGradient(colors: [from, to], startPoint: .topLeading, endPoint: .bottomTrailing) }
+    let color: Color, ink: Color    // ink is the same colour, readable as text.
     static let all = [
-        Tint(from: Color(light: 0xFF7A5C, dark: 0xFF8A6B), to: Color(light: 0xE8387F, dark: 0xF2508F), ink: Color(light: 0xC02868, dark: 0xFF9DBD)),
-        Tint(from: Color(light: 0x2FBFA5, dark: 0x3FD0B5), to: Color(light: 0x2F7FE0, dark: 0x4A95F0), ink: Color(light: 0x1F66BD, dark: 0x8FC2FF)),
-        Tint(from: Color(light: 0x9B7BFF, dark: 0xAE93FF), to: Color(light: 0x5B4BE0, dark: 0x7567F0), ink: Color(light: 0x5140C8, dark: 0xBDB2FF)),
+        Tint(color: Color(light: 0xE0476B, dark: 0xE8587A), ink: Color(light: 0xBE2B50, dark: 0xFF9DB3)),
+        Tint(color: Color(light: 0x3C7DD9, dark: 0x4A8BE6), ink: Color(light: 0x2462B8, dark: 0x92C0FF)),
+        Tint(color: Color(light: 0x7A5FD6, dark: 0x8C72E8), ink: Color(light: 0x5B41B5, dark: 0xC2B3FF)),
     ]
 }
 
@@ -39,7 +38,7 @@ struct BigButton: ButtonStyle {
     func makeBody(configuration c: Configuration) -> some View {
         c.label.font(.system(size: 14, weight: .semibold)).foregroundStyle(filled ? Color.white : .ink)
             .frame(maxWidth: .infinity).frame(height: 40)
-            .background { Capsule().fill(filled ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(Color.track)) }
+            .background { Capsule().fill(filled ? tint.color : Color.track) }
             .brightness(over && enabled ? 0.04 : 0).scaleEffect(c.isPressed ? 0.98 : 1).opacity(enabled ? 1 : 0.45)
             .contentShape(Capsule()).onHover { over = $0 }
             .animation(.easeOut(duration: 0.12), value: c.isPressed)

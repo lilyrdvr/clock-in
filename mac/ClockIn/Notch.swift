@@ -86,7 +86,7 @@ struct NotchView: View {
             VStack(spacing: 0) {
                 TimelineView(.periodic(from: .now, by: 10)) { t in
                     HStack {
-                        HStack(spacing: 5) { ForEach(model.sorted) { p in Circle().fill(model.open(p.id) != nil ? AnyShapeStyle(model.tint(p.id).gradient) : AnyShapeStyle(Color.white.opacity(0.22))).frame(width: 8, height: 8) } }
+                        HStack(spacing: 5) { ForEach(model.sorted) { p in Circle().fill(model.open(p.id) != nil ? model.tint(p.id).color : Color.white.opacity(0.22)).frame(width: 8, height: 8) } }
                         Spacer()
                         if let s = model.openShift { Text(Show.short(s.length(now: t.date))).font(.system(size: 12, weight: .semibold, design: .rounded)).monospacedDigit() }
                         else { Image(systemName: "clock").font(.system(size: 11, weight: .semibold)).opacity(0.6) }

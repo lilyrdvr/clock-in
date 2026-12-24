@@ -71,11 +71,11 @@ struct TodayView: View {
                 ZStack {
                     Circle().stroke(Color.track, lineWidth: 13)
                     Circle().trim(from: 0, to: min(1, today / goal))
-                        .stroke(AngularGradient(colors: [tint.from, tint.to, tint.from], center: .center), style: StrokeStyle(lineWidth: 13, lineCap: .round))
+                        .stroke(tint.color, style: StrokeStyle(lineWidth: 13, lineCap: .round))
                         .rotationEffect(.degrees(-90)).animation(.easeInOut(duration: 0.6), value: Int(today / 60))
                     VStack(spacing: 3) {
                         HStack(spacing: 5) {
-                            if open != nil { Pulse(color: tint.to) }
+                            if open != nil { Pulse(color: tint.color) }
                             Text(open != nil ? "Working" : "Today").font(.system(size: 12, weight: .semibold)).foregroundStyle(open != nil ? tint.ink : .soft)
                         }
                         Text(open.map { Show.clock($0.length(now: now)) } ?? Show.hours(today))
@@ -138,7 +138,7 @@ struct Avatar: View {
     let name: String, tint: Tint, working: Bool
     var body: some View {
         Text(name.prefix(1).uppercased()).font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(.white)
-            .frame(width: 30, height: 30).background(tint.gradient, in: Circle())
+            .frame(width: 30, height: 30).background(tint.color, in: Circle())
             .overlay(alignment: .bottomTrailing) { if working { Circle().fill(Color(light: 0x27B36A, dark: 0x3DD483)).frame(width: 9, height: 9).padding(2).background(Color.card, in: Circle()).offset(x: 3, y: 3) } }
             .accessibilityHidden(true)
     }
@@ -167,7 +167,7 @@ struct EntryRow: View {
         let mine = shift.user == model.me
         Button { model.edit(shift) } label: {
             HStack(spacing: 8) {
-                RoundedRectangle(cornerRadius: 2).fill(model.tint(shift.user).gradient).frame(width: 4, height: 18)
+                RoundedRectangle(cornerRadius: 2).fill(model.tint(shift.user).color).frame(width: 4, height: 18)
                 if showName { Text(model.people.first { $0.id == shift.user }.map(model.name) ?? "").fontWeight(.medium).lineLimit(1).frame(width: 44, alignment: .leading) }
                 Text("\(Show.time(shift.start)) – \(shift.end.map(Show.time) ?? "now")").lineLimit(1)
                 Spacer(minLength: 0)
@@ -210,7 +210,7 @@ struct PeriodView: View {
                 HStack(spacing: 24) {
                     ForEach(model.sorted) { p in
                         VStack(alignment: .leading, spacing: 1) {
-                            HStack(spacing: 5) { Circle().fill(model.tint(p.id).gradient).frame(width: 8, height: 8); Text(model.name(p)).font(.system(size: 11)).foregroundStyle(Color.soft) }
+                            HStack(spacing: 5) { Circle().fill(model.tint(p.id).color).frame(width: 8, height: 8); Text(model.name(p)).font(.system(size: 11)).foregroundStyle(Color.soft) }
                             Text(model.visible == nil ? "–" : Show.hours(model.worked(p.id, from: days[0], to: Days.add(1, days.last!), in: list, now: now))).font(.system(size: 17, weight: .bold, design: .rounded)).monospacedDigit()
                         }
                     }
@@ -234,7 +234,7 @@ struct PeriodView: View {
                     VStack(spacing: 5) {
                         HStack(alignment: .bottom, spacing: 3) {
                             ForEach(Array(model.sorted.enumerated()), id: \.offset) { j, p in
-                                Capsule().fill(sums[i][j] > 0 ? AnyShapeStyle(model.tint(p.id).gradient) : AnyShapeStyle(Color.track)).frame(width: 9, height: max(5, 88 * sums[i][j] / top))
+                                Capsule().fill(sums[i][j] > 0 ? model.tint(p.id).color : Color.track).frame(width: 9, height: max(5, 88 * sums[i][j] / top))
                             }
                         }.frame(height: 90, alignment: .bottom)
                         Text(d.formatted(.dateTime.weekday(.abbreviated))).font(.system(size: 11)).foregroundStyle(Color.soft)
@@ -267,7 +267,7 @@ struct PeriodView: View {
     private func number(_ d: Date, _ now: Date) -> some View {
         let today = Days.calendar.isDate(d, inSameDayAs: now)
         return Text("\(Days.calendar.component(.day, from: d))").font(.system(size: 11, weight: today ? .bold : .regular)).foregroundStyle(today ? Color.white : .ink)
-            .frame(width: 22, height: 18).background { if today { Capsule().fill(model.tint(model.me).gradient) } }
+            .frame(width: 22, height: 18).background { if today { Capsule().fill(model.tint(model.me).color) } }
     }
     private func dayButton<V: View>(_ d: Date, @ViewBuilder _ label: () -> V) -> some View {
         Button { model.picked = model.picked == d ? nil : d } label: {
