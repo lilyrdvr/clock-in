@@ -9,8 +9,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme:light dark; --bg:#fff; --ink:#37352f; --soft:#73726e; --line:rgba(55,53,47,.13); --field:rgba(55,53,47,.2); --hover:rgba(55,53,47,.06); --blue:#2077cf; --green:#1c6b45; --greenbg:#dbeddb; --graybg:#efeeec; --a:#2383e2; --b:#d9730d; --abg:#d3e5ef; --aink:#1f4e79; --bbg:#fadec9; --bink:#7a3e0a; --dot:#4a9d6f; --red:#c4403b; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#191919; --ink:#e3e3e1; --soft:#9b9b98; --line:rgba(255,255,255,.1); --field:rgba(255,255,255,.18); --hover:rgba(255,255,255,.06); --green:#8fd3ae; --greenbg:#24402f; --graybg:#2f2f2f; --abg:#28456c; --aink:#c5dcf5; --bbg:#5c3b23; --bink:#f3d3b8; --dot:#5fb486; --red:#ee7a74; } }
+  :root { color-scheme:light dark; --bg:#f4f3fa; --card:#fff; --ink:#1f1b33; --soft:#6e6985; --line:#e6e3f1; --track:#e6e3f1; --red:#c2334d; --dot:#27b36a; --a1:#ff7a5c; --a2:#e8387f; --ai:#c02868; --b1:#2fbfa5; --b2:#2f7fe0; --bi:#1f66bd; --me1:var(--a1); --me2:var(--a2); --mei:var(--ai); }
+  :root.second { --me1:var(--b1); --me2:var(--b2); --mei:var(--bi); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14131b; --card:#201e2a; --ink:#f2f0fa; --soft:#a29db8; --line:#2e2b3b; --track:#2e2b3b; --red:#ff8597; --dot:#3dd483; --a1:#ff8a6b; --a2:#f2508f; --ai:#ff9dbd; --b1:#3fd0b5; --b2:#4a95f0; --bi:#8fc2ff; } }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   body { margin:0; min-height:100dvh; padding:min(12vh,96px) 24px 40px; background:var(--bg); color:var(--ink); font:15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
@@ -91,6 +92,55 @@
   .entry { display:grid; grid-template-columns:76px 1fr auto; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
   .entry div { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .entry .who { font-weight:500; }
   .empty { padding:18px 0; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+
+  /* The look shared with the Mac app: soft cards, a ring for the day, one colour per person. */
+  body { padding:max(20px,min(7vh,64px)) 16px 40px; }
+  #big, h1, .nav b, .total strong { font-family:ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  .card, #auth, #team, #late, #log, .entries { background:var(--card); border:0; border-radius:18px; padding:16px; margin:0 0 12px; }
+  #auth { padding:24px; }
+  .seg { border:0; gap:2px; margin-bottom:14px; }
+  .seg button, .seg button:first-child { margin:0; padding:5px 14px; border-radius:99px; font-weight:600; }
+  .seg button[aria-pressed=true] { background:var(--card); font-weight:600; } .seg button[aria-pressed=true]::after { display:none; }
+  .hero { text-align:center; }
+  .ring { position:relative; width:212px; height:212px; margin:8px auto 18px; display:grid; place-content:center; }
+  .ring svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:15; stroke:var(--track); }
+  .ring .fill { stroke:url(#ringfill); stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
+  #ringfill stop:first-child { stop-color:var(--me1); } #ringfill stop:last-child { stop-color:var(--me2); }
+  .ring p { margin:0; font-size:14px; color:var(--soft); }
+  #state, #state.on { background:none; padding:0; font-size:14px; font-weight:600; color:var(--soft); } #state.on { color:var(--mei); }
+  #state.on::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:var(--me2); animation:pulse 1.6s ease-out infinite; }
+  @keyframes pulse { from { box-shadow:0 0 0 0 color-mix(in srgb, var(--me2) 45%, transparent); } to { box-shadow:0 0 0 8px transparent; } }
+  @media (prefers-reduced-motion: reduce) { #state.on::before { animation:none; } .ring .fill { transition:none; } }
+  #big { margin:0; font-size:38px; }
+  .main, .main.stop { height:46px; border:0; border-radius:99px; font-weight:600; background:linear-gradient(135deg, var(--me1), var(--me2)); }
+  .main.stop { background:var(--track); } .main.stop:hover:not(:disabled) { background:var(--track); filter:brightness(.97); }
+  .link { margin:8px 0 0; padding:6px 12px; border-radius:99px; font-weight:500; } .link:hover, .nav button:hover:not(:disabled) { background:var(--track); }
+  footer .link { margin:0; }
+  .person { border:0; padding:7px 0; } .name { font-weight:600; }
+  .avatar, .avatar.b { width:32px; height:32px; color:#fff; font-weight:700; background:linear-gradient(135deg, var(--a1), var(--a2)); } .avatar.b { background:linear-gradient(135deg, var(--b1), var(--b2)); }
+  .heads, .person { grid-template-columns:32px minmax(0,1fr) 68px 68px; }
+  .key, .bar { background:linear-gradient(135deg, var(--a1), var(--a2)); } .key.b, .bar.b { background:linear-gradient(135deg, var(--b1), var(--b2)); }
+  .key { border-radius:50%; } .bar { border-radius:99px; }
+  .chart { padding-right:0; margin:0; } .chart::before, .chart .max { display:none; } .bars { border:0; }
+  .month { border:0; margin:0; } .cell { border:0; border-radius:10px; min-height:58px; }
+  .day { border-radius:10px; } .day:hover, .day[aria-pressed=true], button.cell:hover, .cell[aria-pressed=true] { background:var(--track); }
+  .today .n { background:linear-gradient(135deg, var(--me1), var(--me2)); }
+  .date { padding:12px 8px 2px; }
+  .entry { width:100%; border:0; background:none; text-align:left; padding:8px; border-radius:10px; grid-template-columns:70px 1fr auto 16px; align-items:center; min-height:40px; }
+  .entry.short { grid-template-columns:8px 1fr auto 16px; } .entry .who { font-weight:600; } .entry .len { color:var(--soft); }
+  .entry:not(:disabled):hover { background:var(--track); } .entry:disabled { opacity:1; }
+  .entry svg { width:14px; height:14px; fill:none; stroke:var(--soft); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .bartop { display:flex; justify-content:space-between; align-items:center; padding-left:8px; font-size:13px; color:var(--soft); } .bartop .link { margin:0; font-size:13px; }
+  .empty { border:0; padding:8px; }
+  #late, #notice { display:flex; align-items:center; gap:8px; } #late b { flex:1; margin:0; } #late button { border:0; height:32px; border-radius:99px; background:var(--track); }
+  #notice { font-size:14px; font-weight:500; padding:10px 10px 10px 16px; } #notice span { flex:1; } #notice .link { margin:0; } #undo { color:var(--mei); }
+  dialog { width:min(380px, calc(100vw - 32px)); padding:20px; border:0; border-radius:22px; background:var(--card); color:var(--ink); } dialog::backdrop { background:rgba(15,12,28,.45); }
+  dialog .title { display:flex; justify-content:space-between; font-size:20px; font-weight:700; margin-bottom:14px; font-family:ui-rounded, system-ui, sans-serif; } #edLen { color:var(--mei); font-variant-numeric:tabular-nums; }
+  dialog label { display:block; margin-bottom:12px; font-size:13px; color:var(--soft); } dialog label span { display:block; margin-bottom:4px; }
+  dialog input[type=checkbox] { width:18px; height:18px; margin:0 8px 0 0; vertical-align:-4px; accent-color:var(--me2); }
+  dialog .pair { display:flex; gap:8px; margin-top:14px; } #edDelete { display:block; margin:10px auto 0; color:var(--red); }
+  input { height:42px; border:1px solid var(--line); border-radius:12px; }
 </style>
 </head>
 <body>
@@ -112,32 +162,49 @@
 
   <section id="app" hidden>
     <div class="seg"><button id="tabNow" aria-pressed="true">Now</button><button id="tabWeek" aria-pressed="false">Week</button><button id="tabMonth" aria-pressed="false">Month</button></div>
+    <div class="card" id="notice" role="status" hidden><span id="noticeText"></span><button class="link" id="undo">Undo</button></div>
     <div id="week" hidden>
+      <div class="card">
       <div class="nav"><button id="prev" aria-label="Previous">‹</button><b><span id="range"></span> <small id="nick"></small></b><button id="next" aria-label="Next">›</button></div>
       <div class="totals" id="totals"></div>
       <div class="chart" id="chart"></div>
       <div class="month" id="month" hidden></div>
+      </div>
       <div class="group" id="log"></div>
     </div>
     <div id="now">
-    <div class="top"><div id="state"></div><div id="big" class="round"></div><p id="sub"></p></div>
+    <div class="card hero">
+    <div class="ring"><svg viewBox="0 0 212 212" aria-hidden="true"><defs><linearGradient id="ringfill" x1="1" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle cx="106" cy="106" r="97"/><circle class="fill" id="arc" cx="106" cy="106" r="97" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><div id="state"></div><div id="big" class="round"></div><p id="sub"></p></div>
     <button class="main" id="toggle"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="glyph"></path></svg><span id="toggleText">Clock in</span></button>
-    <form id="late" class="group" hidden>
-      <b>Forgot to clock out?</b>
-      <div><input id="lateAt" type="datetime-local" aria-label="When you stopped" required><button>Set end</button></div>
-    </form>
-    <p class="msg" id="appMsg" role="alert"></p>
-    <div class="group" id="team"><div class="heads"><span>Today</span><span>Week</span></div><div id="people"></div></div>
+    <div><button class="link" id="earlier">Started earlier?</button><button class="link" id="addNow">Add hours</button></div>
     </div>
+    <div id="late" hidden><b>Forgot to clock out?</b><button id="setEnd">Set end</button></div>
+    <div class="group" id="team"><div class="heads"><span>Today</span><span>Week</span></div><div id="people"></div></div>
+    <div class="entries" id="mine" hidden></div>
+    </div>
+    <p class="msg" id="appMsg" role="alert"></p>
     <footer><span id="live"></span><button class="link" id="logout">Log out</button></footer>
   </section>
 </main>
+
+<dialog id="editor" aria-labelledby="edTitle">
+  <form id="edForm" method="dialog">
+    <div class="title"><span id="edTitle"></span><span id="edLen"></span></div>
+    <label><span>Start</span><input id="edStart" type="datetime-local" required></label>
+    <label id="edEndRow"><span>End</span><input id="edEnd" type="datetime-local"></label>
+    <label id="edOpenRow"><input id="edOpen" type="checkbox">Still working</label>
+    <p class="msg" id="edMsg" role="alert"></p>
+    <div class="pair"><button type="button" class="main stop" id="edCancel">Cancel</button><button class="main" id="edSave">Save</button></div>
+    <button type="button" class="link" id="edDelete">Delete entry</button>
+  </form>
+</dialog>
 
 <script>
 "use strict";
 const URL_BASE = "https://hjrfagjmmhcldhotnqxq.supabase.co";
 const KEY = "sb_publishable_PV6Z75c6SUC_qXRcdqs7Ow_llmAFsR6"; // Public by design. The database rules protect the data.
 const STORE = "clockin.session";
+const GOAL = 8 * 3600e3;
 const LONG_SHIFT = 10 * 3600e3;
 const $ = id => document.getElementById(id);
 
@@ -253,7 +320,14 @@ function draw() {
   $("state").textContent = mine ? "Working" : "Today";
   $("state").className = mine ? "on" : "";
   $("big").textContent = mine ? clock(Date.now() - new Date(mine.started_at)) : hours(worked(session.user, dayStart()));
-  $("sub").textContent = mine ? "Since " + since(mine.started_at) : "Not clocked in";
+  const today = worked(session.user, dayStart()), me = people.findIndex(p => p.id === session.user);
+  $("sub").textContent = mine ? hours(today) + " today" : today >= GOAL ? "Goal reached" : "of 8h";
+  $("arc").style.strokeDashoffset = 100 - Math.min(100, today / GOAL * 100); $("arc").style.opacity = today ? 1 : 0;
+  document.documentElement.classList.toggle("second", me % 2 === 1);
+  $("earlier").textContent = mine ? `Since ${since(mine.started_at)}. Started earlier?` : "Started earlier?";
+  $("addNow").hidden = !!mine; $("earlier").disabled = $("addNow").disabled = !loaded || busy;
+  $("notice").hidden = !undoing; $("noticeText").textContent = undoing ? undoing.text : "";
+  drawMine();
   const sorted = [...people].sort((a, b) => (b.id === session.user) - (a.id === session.user));
   $("people").replaceChildren(...sorted.map(p => {
     const s = openShift(p.id), row = el("person" + (s ? " on" : ""), ""), who = el("", "");
@@ -332,7 +406,7 @@ function drawPeriod(sorted) {
     const top = Math.max(4, 2 * Math.ceil(Math.max(0, ...days.flatMap(d => sorted.map(p => on(p.id, d)))) / 7200e3));
     $("chart").replaceChildren(el("max", top + "h"), ...days.map((d, i) => {
       const b = dayButton(d, i, "day"), bars = el("bars", "");
-      sorted.forEach(p => { const x = el("bar" + side(p), ""), v = on(p.id, d); x.style.height = v ? Math.max(3, v / (top * 3600e3) * 95) + "px" : "0"; bars.append(x); });
+      sorted.forEach(p => { const x = el("bar" + side(p), ""), v = on(p.id, d); x.style.height = Math.max(5, v / (top * 3600e3) * 95) + "px"; if (!v) x.style.background = "var(--track)"; bars.append(x); });
       b.append(bars, fmt(d, { weekday: "short" }), el("n", d.getDate()));
       return b;
     }));
@@ -352,13 +426,15 @@ function drawPeriod(sorted) {
     if (!mine.length) return;
     rows.push(el("date", +d === +dayStart() ? "Today" : fmt(d, { weekday: "long", month: "short", day: "numeric" })));
     mine.forEach(s => {
-      const p = people.find(x => x.id === s.user_id), row = el("entry", ""), name = el("who", ""); if (!p) return;
-      name.append(el("key" + side(p), ""), who(p));
-      row.append(name, el("round", `${time(s.started_at)} – ${s.ended_at ? time(s.ended_at) : "now"}`), el("len round", hours((s.ended_at ? new Date(s.ended_at) : Date.now()) - new Date(s.started_at))));
+      const p = people.find(x => x.id === s.user_id); if (!p) return;
+      const row = entryRow(s, who(p), side(p));
       rows.push(row);
     });
   });
-  $("log").replaceChildren(...(rows.length ? rows : [el("empty", !list ? "Loading…" : picked !== null ? "No hours logged that day" : "No hours logged this " + tab)]));
+  const top = el("bartop", ""), add = document.createElement("button");
+  top.append(picked === null ? "Entries" : fmt(days[picked], { weekday: "long", month: "short", day: "numeric" }));
+  if (picked === null || days[picked] <= new Date()) { add.className = "link"; add.textContent = "+ Add hours"; add.onclick = () => openEditor("add", null, picked === null ? null : days[picked]); top.append(add); }
+  $("log").replaceChildren(top, ...(rows.length ? rows : [el("empty", !list ? "Loading…" : picked !== null ? "No hours logged that day" : "No hours logged this " + tab)]));
 }
 
 let busy = false;
@@ -369,13 +445,96 @@ async function act(name, body) {
   catch (e) { $("appMsg").textContent = e.status ? e.message : "No connection, so nothing was saved. Try again."; }
   busy = false; draw();
 }
-$("toggle").onclick = () => openShift(session.user) ? act("clock_out", {}) : act("clock_in", {});
-$("late").onsubmit = e => {
+$("toggle").onclick = () => { undoing = null; return openShift(session.user) ? act("clock_out", {}) : act("clock_in", {}); };
+
+// ---------- Changing hours ----------
+let editing = null, undoing = null, minedrawn = "";
+const PENCIL = "M10.500 2.500l2 2L5 12l-2.500.5L3 10z";
+function entryRow(s, label, cls) {
+  const row = document.createElement("button"), own = s.user_id === session.user, name = el("who", "");
+  row.type = "button"; row.className = "entry" + (label ? "" : " short"); row.disabled = !own;
+  name.append(el("key" + cls, ""), label);
+  row.append(name, el("round", `${time(s.started_at)} – ${s.ended_at ? time(s.ended_at) : "now"}`), el("len round", hours((s.ended_at ? new Date(s.ended_at) : Date.now()) - new Date(s.started_at))));
+  if (own) {
+    const i = document.createElementNS("http://www.w3.org/2000/svg", "svg"), d = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    i.setAttribute("viewBox", "0 0 15 15"); i.setAttribute("aria-hidden", "true"); d.setAttribute("d", PENCIL); i.append(d); row.append(i);
+    row.title = "Edit or delete"; row.onclick = () => openEditor("edit", s);
+  }
+  return row;
+}
+function drawMine() { // Today's own entries, under the team.
+  const list = shifts.filter(s => s.user_id === session.user && (!s.ended_at || new Date(s.ended_at) > dayStart())).reverse();
+  const state = JSON.stringify([list, people.length, Math.floor(Date.now() / 60000)]);
+  if (state === minedrawn) return;
+  minedrawn = state;
+  $("mine").hidden = !list.length;
+  const top = el("bartop", "Your entries"), side = people.findIndex(p => p.id === session.user) % 2 ? " b" : "";
+  $("mine").replaceChildren(top, ...list.map(s => entryRow(s, "", side)));
+}
+const local = d => { const x = new Date(d); return new Date(x - x.getTimezoneOffset() * 60e3).toISOString().slice(0, 16); };
+function openEditor(kind, shift, day) {
+  let start, end = null;
+  if (shift) { start = new Date(shift.started_at); end = shift.ended_at ? new Date(shift.ended_at) : null; }
+  else if (kind === "earlier") start = new Date(Date.now() - 1800e3);
+  else { end = day && +day !== +dayStart() ? new Date(+day + 17 * 3600e3) : new Date(Math.floor(Date.now() / 300e3) * 300e3); start = new Date(end - 3600e3); }
+  editing = { kind, shift, start, end };
+  $("edTitle").textContent = kind === "add" ? "Add hours" : kind === "earlier" ? "When did you start?" : "Edit entry";
+  $("edStart").value = local(start); $("edEnd").value = local(end || Date.now());
+  $("edOpen").checked = !end; $("edOpenRow").hidden = !(kind === "edit" && !shift.ended_at);
+  $("edSave").textContent = kind === "earlier" && !shift ? "Clock in" : "Save";
+  $("edDelete").hidden = kind !== "edit";
+  checkEditor(); $("editor").showModal();
+}
+// The fields only hold minutes: an untouched one keeps its exact time, and a shift that touches its neighbour lines up with it.
+function editorTimes() {
+  const e = editing, pick = (id, was) => was && $(id).value === local(was) ? new Date(was) : new Date($(id).value);
+  let start = pick("edStart", e.start), end = $("edOpen").checked ? null : pick("edEnd", e.end);
+  const seen = new Set(), others = [...shifts, ...(past || [])].filter(s => s.user_id === session.user && s.id !== (e.shift && e.shift.id) && !seen.has(s.id) && seen.add(s.id))
+    .map(s => ({ start: +new Date(s.started_at), end: s.ended_at ? +new Date(s.ended_at) : Infinity }));
+  for (const o of others) {
+    if (o.end > start && o.end - start < 60e3) start = new Date(o.end);
+    if (end && end > o.start && end - o.start < 60e3 && o.start > start) end = new Date(o.start);
+  }
+  return { start, end, others };
+}
+function checkEditor() {
+  const { start, end, others } = editorTimes(), now = Date.now(), stop = end ? +end : Infinity;
+  const hit = others.find(o => o.start < stop && o.end > start);
+  const problem = isNaN(start) || (end && isNaN(end)) ? "Pick a date and time."
+    : start > now ? "The start is in the future." : end && end > now + 59e3 ? "The end is in the future."
+    : end && end <= start ? "The end has to be after the start." : (end || now) - start > 24 * 3600e3 ? "That’s longer than 24 hours."
+    : hit ? `Overlaps with ${time(hit.start)} – ${hit.end === Infinity ? "now" : time(hit.end)}.` : "";
+  $("edEndRow").hidden = $("edOpen").checked;
+  $("edMsg").textContent = problem; $("edSave").disabled = !!problem || busy;
+  $("edLen").textContent = problem && !(end > start || !end) ? "" : hours(Math.max(0, (end || now) - start) || 0);
+}
+$("edStart").oninput = $("edEnd").oninput = $("edOpen").oninput = checkEditor;
+$("edCancel").onclick = () => $("editor").close();
+async function change(name, body, undo) {
+  if (busy) return;
+  busy = true; $("edSave").disabled = $("edDelete").disabled = true;
+  try {
+    await post("/rest/v1/rpc/" + name, body, await token());
+    undoing = undo; $("editor").close(); $("appMsg").textContent = "";
+    await refresh(); await loadPeriod();
+  } catch (e) {
+    const text = e.status ? e.message : "No connection, so nothing was saved. Try again.";
+    $($("editor").open ? "edMsg" : "appMsg").textContent = text;
+  }
+  busy = false; $("edSave").disabled = $("edDelete").disabled = false; draw();
+}
+const saveArgs = (id, start, end) => ({ p_id: id, p_started_at: start, p_ended_at: end });
+$("edForm").onsubmit = e => {
   e.preventDefault();
-  const at = new Date($("lateAt").value), mine = openShift(session.user);
-  if (!mine || at < new Date(mine.started_at) || at > new Date()) return $("appMsg").textContent = "Pick a time between when you clocked in and now.";
-  act("clock_out", { p_ended_at: at.toISOString() });
+  const { start, end } = editorTimes(), s = editing.shift, iso = (d, was) => was && +d === +new Date(was) ? was : d.toISOString();
+  change("save_shift", saveArgs(s ? s.id : null, iso(start, s && s.started_at), end && iso(end, s && s.ended_at)),
+    s ? { text: "Changes saved", args: saveArgs(s.id, s.started_at, s.ended_at) } : null);
 };
+$("edDelete").onclick = () => { const s = editing.shift; change("delete_shift", { p_id: s.id }, { text: "Entry deleted", args: saveArgs(null, s.started_at, s.ended_at) }); };
+$("undo").onclick = () => { if (undoing) change("save_shift", undoing.args, null); };
+$("earlier").onclick = () => { const s = openShift(session.user); openEditor("earlier", s || null); };
+$("addNow").onclick = () => openEditor("add");
+$("setEnd").onclick = () => { const s = openShift(session.user); if (s) { openEditor("edit", s); $("edOpen").checked = false; checkEditor(); } };
 
 let joining = false;
 $("swap").onclick = () => {
@@ -403,7 +562,7 @@ $("auth").onsubmit = async e => {
   $("authGo").disabled = false;
 };
 function signOut(message) {
-  save(null); people = []; shifts = []; loaded = false; tab = "now"; offset = 0; past = picked = null; drawn = ""; connect(); draw();
+  save(null); people = []; shifts = []; loaded = false; tab = "now"; offset = 0; past = picked = null; drawn = minedrawn = ""; undoing = null; if ($("editor").open) $("editor").close(); connect(); draw();
   $("authMsg").textContent = message || "";
 }
 $("logout").onclick = () => {
